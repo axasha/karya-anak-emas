@@ -1,299 +1,436 @@
 <nav class="navbar" id="mainNavbar">
-    <div class="nav-container">
-        <div class="logo">
-            <a href="../index.html">
-                <span class="logo-main">KARYA ANAK EMAS</span>
-                <span class="logo-sub">Yayasan Sayap Ibu Cabang 3 Yogya</span>
-            </a>
-        </div>
-        
-        <div class="nav-links" id="navLinks">
-            <a href="../index.html" class="nav-link">
-                <i class="fas fa-home"></i>
-                <span>Beranda</span>
-            </a>
-            <a href="../pages/katalog.html" class="nav-link">
-                <i class="fas fa-store"></i>
-                <span>Katalog</span>
-            </a>
-            <a href="../pages/tentang.html" class="nav-link">
-                <i class="fas fa-info-circle"></i>
-                <span>Tentang</span>
-            </a>
-            <a href="../pages/galeri.html" class="nav-link">
-                <i class="fas fa-images"></i>
-                <span>Galeri</span>
-            </a>
-            <a href="../pages/kontak.html" class="nav-link">
-                <i class="fas fa-envelope"></i>
-                <span>Kontak</span>
-            </a>
-        </div>
-
-        <div class="nav-actions">
-            <a href="https://wa.me/6281234567890" class="nav-wa-btn" id="navWaBtn">
-                <i class="fab fa-whatsapp"></i>
-                <span>Pesan</span>
-            </a>
-            <div class="hamburger" id="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-        </div>
+  <div class="nav-container">
+    <div class="logo">
+      <a href="../index.html">
+        <span class="logo-main">KARYA ANAK EMAS</span>
+        <span class="logo-sub">Yayasan Sayap Ibu Cabang 3 Yogya</span>
+      </a>
     </div>
+
+    <div class="nav-links" id="navLinks">
+      <a href="../index.html" class="nav-link">
+        <i class="fas fa-home"></i>
+        <span>Beranda</span>
+      </a>
+      <a href="../pages/katalog.html" class="nav-link">
+        <i class="fas fa-store"></i>
+        <span>Katalog</span>
+      </a>
+      <a href="../pages/tentang.html" class="nav-link">
+        <i class="fas fa-info-circle"></i>
+        <span>Tentang</span>
+      </a>
+      <a href="../pages/galeri.html" class="nav-link">
+        <i class="fas fa-images"></i>
+        <span>Galeri</span>
+      </a>
+      <a href="../pages/kontak.html" class="nav-link">
+        <i class="fas fa-envelope"></i>
+        <span>Kontak</span>
+      </a>
+    </div>
+
+    <div class="nav-actions">
+      <a href="https://wa.me/6285710755809" class="nav-wa-btn" id="navWaBtn">
+        <i class="fab fa-whatsapp"></i>
+        <span>Pesan</span>
+      </a>
+      <div class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </div>
 </nav>
 
-<!-- CSS for Navbar (inline untuk memastikan style terload dengan benar) -->
+<!-- CSS for Navbar -->
 <style>
-    .navbar {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        background: rgba(255, 255, 255, 0.96);
-        backdrop-filter: blur(12px);
-        z-index: 1000;
-        transition: all 0.3s ease;
-        border-bottom: 1px solid rgba(11, 30, 60, 0.08);
-    }
+  .navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: rgba(236, 236, 236, 0.86);
+    backdrop-filter: blur(12px);
+    z-index: 1000;
+    transition: all 0.3s ease;
+    border-bottom: 1px solid rgba(11, 30, 60, 0.08);
+  }
 
-    .navbar.scrolled {
-        background: rgba(255, 255, 255, 0.98);
-        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-        border-bottom-color: rgba(212, 175, 55, 0.2);
-    }
+  .navbar.scrolled {
+    background: rgba(255, 255, 255, 0.98);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    border-bottom-color: rgba(212, 175, 55, 0.2);
+  }
 
+  .nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 32px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .logo a {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .logo-main {
+    font-family: "Poppins", sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, #0b1e3c 0%, #1a2f4e 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .logo-sub {
+    font-family: "Inter", sans-serif;
+    font-size: 0.65rem;
+    font-weight: 400;
+    color: #d4af37;
+    letter-spacing: 0.3px;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    align-items: center;
+  }
+
+  .nav-link {
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: "Inter", sans-serif;
+    font-weight: 500;
+    font-size: 0.95rem;
+    color: #1e2a3e;
+    transition: all 0.2s ease;
+    position: relative;
+    padding: 8px 0;
+  }
+
+  .nav-link i {
+    font-size: 1rem;
+    color: #d4af37;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+  }
+
+  .nav-link:hover {
+    color: #d4af37;
+  }
+
+  .nav-link:hover i {
+    opacity: 1;
+  }
+
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #d4af37;
+    transition: width 0.3s ease;
+  }
+
+  .nav-link:hover::after,
+  .nav-link.active::after {
+    width: 100%;
+  }
+
+  .nav-link.active {
+    color: #d4af37;
+  }
+
+  .nav-link.active i {
+    opacity: 1;
+  }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .nav-wa-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+    color: white;
+    padding: 8px 20px;
+    border-radius: 40px;
+    text-decoration: none;
+    font-family: "Inter", sans-serif;
+    font-weight: 600;
+    font-size: 0.85rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(37, 211, 102, 0.3);
+  }
+
+  .nav-wa-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4);
+  }
+
+  /* HAMBURGER MENU - PERBAIKAN */
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    gap: 6px;
+    padding: 10px;
+    z-index: 1001;
+    position: relative;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+  }
+
+  .hamburger:hover {
+    background: rgba(0, 0, 0, 0.05);
+  }
+
+  .hamburger span {
+    width: 28px;
+    height: 2.5px;
+    background: #0b1e3c;
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    border-radius: 2px;
+  }
+
+  /* Mobile Responsive */
+  @media (max-width: 968px) {
     .nav-container {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 16px 32px;
-        max-width: 1400px;
-        margin: 0 auto;
-    }
-
-    .logo a {
-        text-decoration: none;
-        display: flex;
-        flex-direction: column;
-    }
-
-    .logo-main {
-        font-family: 'Poppins', sans-serif;
-        font-size: 1.3rem;
-        font-weight: 700;
-        letter-spacing: -0.02em;
-        background: linear-gradient(135deg, #0B1E3C 0%, #1A2F4E 100%);
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent;
-    }
-
-    .logo-sub {
-        font-family: 'Inter', sans-serif;
-        font-size: 0.65rem;
-        font-weight: 400;
-        color: #D4AF37;
-        letter-spacing: 0.3px;
-    }
-
-    .nav-links {
-        display: flex;
-        gap: 32px;
-        align-items: center;
-    }
-
-    .nav-link {
-        text-decoration: none;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        font-family: 'Inter', sans-serif;
-        font-weight: 500;
-        font-size: 0.95rem;
-        color: #1E2A3E;
-        transition: all 0.2s ease;
-        position: relative;
-        padding: 8px 0;
-    }
-
-    .nav-link i {
-        font-size: 1rem;
-        color: #D4AF37;
-        opacity: 0.7;
-        transition: opacity 0.2s;
-    }
-
-    .nav-link:hover {
-        color: #D4AF37;
-    }
-
-    .nav-link:hover i {
-        opacity: 1;
-    }
-
-    .nav-link::after {
-        content: '';
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        width: 0;
-        height: 2px;
-        background: #D4AF37;
-        transition: width 0.3s ease;
-    }
-
-    .nav-link:hover::after,
-    .nav-link.active::after {
-        width: 100%;
-    }
-
-    .nav-link.active {
-        color: #D4AF37;
-    }
-
-    .nav-link.active i {
-        opacity: 1;
-    }
-
-    .nav-actions {
-        display: flex;
-        align-items: center;
-        gap: 20px;
-    }
-
-    .nav-wa-btn {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
-        color: white;
-        padding: 8px 20px;
-        border-radius: 40px;
-        text-decoration: none;
-        font-family: 'Inter', sans-serif;
-        font-weight: 600;
-        font-size: 0.85rem;
-        transition: all 0.3s ease;
-        box-shadow: 0 2px 8px rgba(37, 211, 102, 0.3);
-    }
-
-    .nav-wa-btn:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4);
+      padding: 12px 20px;
     }
 
     .hamburger {
-        display: none;
-        flex-direction: column;
-        cursor: pointer;
-        gap: 5px;
-        padding: 8px;
+      display: flex;
     }
 
-    .hamburger span {
-        width: 25px;
-        height: 2px;
-        background: #0B1E3C;
-        transition: all 0.3s ease;
+    .nav-links {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      left: auto;
+      width: 280px;
+      height: 100vh;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(20px);
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-start;
+      padding: 80px 24px 40px;
+      gap: 16px;
+      transition: right 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      z-index: 999;
+      overflow-y: auto;
+      box-shadow: -5px 0 30px rgba(0, 0, 0, 0.1);
+      border-left: 1px solid rgba(212, 175, 55, 0.2);
     }
 
-    /* Mobile Responsive */
-    @media (max-width: 968px) {
-        .nav-container {
-            padding: 12px 24px;
-        }
-
-        .nav-links {
-            position: fixed;
-            top: 70px;
-            left: -100%;
-            width: 100%;
-            height: calc(100vh - 70px);
-            background: rgba(255, 255, 255, 0.98);
-            backdrop-filter: blur(20px);
-            flex-direction: column;
-            align-items: center;
-            justify-content: flex-start;
-            padding: 40px 24px;
-            gap: 24px;
-            transition: left 0.3s ease;
-            z-index: 999;
-            overflow-y: auto;
-        }
-
-        .nav-links.active {
-            left: 0;
-        }
-
-        .nav-link {
-            width: 100%;
-            justify-content: center;
-            padding: 12px;
-            font-size: 1.1rem;
-            border-bottom: 1px solid rgba(0,0,0,0.05);
-        }
-
-        .nav-link::after {
-            display: none;
-        }
-
-        .nav-wa-btn span {
-            display: inline;
-        }
-
-        .hamburger {
-            display: flex;
-        }
-
-        .hamburger.active span:nth-child(1) {
-            transform: rotate(45deg) translate(5px, 5px);
-        }
-
-        .hamburger.active span:nth-child(2) {
-            opacity: 0;
-        }
-
-        .hamburger.active span:nth-child(3) {
-            transform: rotate(-45deg) translate(7px, -6px);
-        }
+    .nav-links.active {
+      right: 0;
     }
 
-    @media (max-width: 480px) {
-        .logo-main {
-            font-size: 1rem;
-        }
-        
-        .logo-sub {
-            font-size: 0.55rem;
-        }
-
-        .nav-wa-btn span {
-            display: none;
-        }
-
-        .nav-wa-btn {
-            padding: 8px 12px;
-        }
+    /* Overlay gelap saat menu terbuka */
+    .nav-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 998;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
     }
+
+    .nav-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .nav-link {
+      width: 100%;
+      justify-content: flex-start;
+      padding: 14px 16px;
+      font-size: 1rem;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+      border-radius: 12px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-link:hover {
+      background: rgba(212, 175, 55, 0.1);
+      transform: translateX(5px);
+    }
+
+    .nav-link::after {
+      display: none;
+    }
+
+    .nav-wa-btn span {
+      display: inline;
+    }
+
+    /* Animasi hamburger ke close */
+    .hamburger.active span:nth-child(1) {
+      transform: rotate(45deg) translate(8px, 8px);
+      width: 28px;
+    }
+
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+      transform: scale(0);
+    }
+
+    .hamburger.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(7px, -7px);
+      width: 28px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .logo-main {
+      font-size: 1rem;
+    }
+
+    .logo-sub {
+      font-size: 0.55rem;
+    }
+
+    .nav-wa-btn span {
+      display: none;
+    }
+
+    .nav-wa-btn {
+      padding: 8px 12px;
+    }
+
+    .nav-links {
+      width: 260px;
+    }
+  }
 </style>
 
+<!-- JavaScript untuk Hamburger Menu -->
 <script>
+  (function () {
     // Set active nav link based on current page
-    (function() {
-        const currentPath = window.location.pathname;
-        const navLinks = document.querySelectorAll('.nav-link');
-        
-        navLinks.forEach(link => {
-            const href = link.getAttribute('href');
-            if (href && currentPath.includes(href.replace('..', ''))) {
-                link.classList.add('active');
-            } else if (currentPath.endsWith('index.html') || currentPath === '/' || currentPath === '/index.html') {
-                if (href === '../index.html') {
-                    link.classList.add('active');
-                }
-            }
-        });
-    })();
+    const currentPath = window.location.pathname;
+    const navLinks = document.querySelectorAll(".nav-link");
+
+    navLinks.forEach((link) => {
+      const href = link.getAttribute("href");
+      if (href && currentPath.includes(href.replace("..", ""))) {
+        link.classList.add("active");
+      } else if (
+        currentPath.endsWith("index.html") ||
+        currentPath === "/" ||
+        currentPath === "/index.html"
+      ) {
+        if (href === "../index.html") {
+          link.classList.add("active");
+        }
+      }
+    });
+
+    // ============================================
+    // HAMBURGER MENU FUNCTIONALITY - FIXED
+    // ============================================
+
+    // Get elements
+    const hamburger = document.getElementById("hamburger");
+    const navLinksContainer = document.getElementById("navLinks");
+
+    // Create overlay element
+    let overlay = document.querySelector(".nav-overlay");
+    if (!overlay) {
+      overlay = document.createElement("div");
+      overlay.className = "nav-overlay";
+      document.body.appendChild(overlay);
+    }
+
+    // Function to open menu
+    function openMenu() {
+      hamburger.classList.add("active");
+      navLinksContainer.classList.add("active");
+      overlay.classList.add("active");
+      document.body.style.overflow = "hidden"; // Prevent scroll when menu open
+    }
+
+    // Function to close menu
+    function closeMenu() {
+      hamburger.classList.remove("active");
+      navLinksContainer.classList.remove("active");
+      overlay.classList.remove("active");
+      document.body.style.overflow = ""; // Restore scroll
+    }
+
+    // Function to toggle menu
+    function toggleMenu() {
+      if (navLinksContainer.classList.contains("active")) {
+        closeMenu();
+      } else {
+        openMenu();
+      }
+    }
+
+    // Event listener for hamburger button
+    if (hamburger) {
+      hamburger.addEventListener("click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        toggleMenu();
+      });
+    }
+
+    // Close menu when clicking on overlay
+    if (overlay) {
+      overlay.addEventListener("click", function (e) {
+        e.preventDefault();
+        closeMenu();
+      });
+    }
+
+    // Close menu when clicking on a nav link
+    const allNavLinks = document.querySelectorAll(".nav-link");
+    allNavLinks.forEach((link) => {
+      link.addEventListener("click", function () {
+        closeMenu();
+      });
+    });
+
+    // Close menu on window resize (if screen becomes desktop)
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 968) {
+        closeMenu();
+      }
+    });
+
+    // Close menu on escape key
+    document.addEventListener("keydown", function (e) {
+      if (
+        e.key === "Escape" &&
+        navLinksContainer.classList.contains("active")
+      ) {
+        closeMenu();
+      }
+    });
+  })();
 </script>

@@ -1,7 +1,7 @@
 /**
  * KARYA ANAK EMAS - MAIN JAVASCRIPT
  * Handles all interactive features, animations, and data loading
- * Version: 1.0.0
+ * Version: 1.1.0
  */
 
 // ============================================
@@ -13,6 +13,9 @@ let currentFilter = "all";
 let currentGalleryFilter = "all";
 let itemsToShow = 9;
 let itemsLoaded = 0;
+
+// Flag untuk cek halaman katalog
+const isCatalogPage = window.location.pathname.includes("katalog.html");
 
 // ============================================
 // UTILITY FUNCTIONS
@@ -42,6 +45,14 @@ function debounce(func, wait) {
 // DATA LOADING
 // ============================================
 async function loadProducts() {
+  // Jika halaman katalog, jangan load produk (pakai katalog.js)
+  if (isCatalogPage) {
+    console.log(
+      "📄 Catalog page detected - skipping product load from main.js",
+    );
+    return;
+  }
+
   try {
     let basePath = "../data/products.json";
     if (window.location.pathname.includes("/pages/")) {
@@ -148,6 +159,12 @@ function renderPreviewProducts() {
   const container = document.getElementById("preview-products");
   if (!container) return;
 
+  // Jika tidak ada produk data, jangan render
+  if (!productsData || productsData.length === 0) {
+    container.innerHTML = '<p class="text-center">Loading produk...</p>';
+    return;
+  }
+
   const preview = productsData.slice(0, 3);
   if (preview.length === 0) {
     container.innerHTML =
@@ -177,6 +194,11 @@ function renderPreviewProducts() {
 }
 
 function renderCatalogProducts() {
+  // Jika halaman katalog, jangan render (pakai katalog.js)
+  if (isCatalogPage) {
+    return;
+  }
+
   const container = document.getElementById("catalog-products");
   if (!container) return;
 
@@ -283,9 +305,10 @@ function attachWaButtons() {
 
 function handleWaClick(e) {
   e.preventDefault();
+  e.stopPropagation();
   const productName = e.currentTarget.dataset.name;
   const message = `Halo, saya tertarik dengan produk ${productName} dari Karya Anak Emas. Apakah masih tersedia?`;
-  const waNumber = "6281234567890";
+  const waNumber = "6285710755809";
   const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(message)}`;
   window.open(waUrl, "_blank");
 }
@@ -294,6 +317,11 @@ function handleWaClick(e) {
 // FILTER FUNCTIONALITY
 // ============================================
 function initFilters() {
+  // Jika halaman katalog, jangan inisialisasi filter di sini
+  if (isCatalogPage) {
+    return;
+  }
+
   const filterBtns = document.querySelectorAll(".filter-btn");
   if (filterBtns.length === 0) return;
 
@@ -386,20 +414,34 @@ function initHamburger() {
 
   if (!hamburger || !navLinks) return;
 
-  hamburger.addEventListener("click", () => {
-    hamburger.classList.toggle("active");
-    navLinks.classList.toggle("active");
-    document.body.style.overflow = navLinks.classList.contains("active")
+  // Hapus event listener lama untuk menghindari duplikasi
+  const newHamburger = hamburger.cloneNode(true);
+  hamburger.parentNode.replaceChild(newHamburger, hamburger);
+
+  const newNavLinks = navLinks.cloneNode(true);
+  navLinks.parentNode.replaceChild(newNavLinks, navLinks);
+
+  const finalHamburger = document.getElementById("hamburger");
+  const finalNavLinks = document.getElementById("navLinks");
+
+  if (!finalHamburger || !finalNavLinks) return;
+
+  finalHamburger.addEventListener("click", (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    finalHamburger.classList.toggle("active");
+    finalNavLinks.classList.toggle("active");
+    document.body.style.overflow = finalNavLinks.classList.contains("active")
       ? "hidden"
       : "";
   });
 
   // Close menu when clicking on a link
-  const links = navLinks.querySelectorAll("a");
+  const links = finalNavLinks.querySelectorAll("a");
   links.forEach((link) => {
     link.addEventListener("click", () => {
-      hamburger.classList.remove("active");
-      navLinks.classList.remove("active");
+      finalHamburger.classList.remove("active");
+      finalNavLinks.classList.remove("active");
       document.body.style.overflow = "";
     });
   });
@@ -407,12 +449,12 @@ function initHamburger() {
   // Close menu when clicking outside
   document.addEventListener("click", (e) => {
     if (
-      navLinks.classList.contains("active") &&
-      !navLinks.contains(e.target) &&
-      !hamburger.contains(e.target)
+      finalNavLinks.classList.contains("active") &&
+      !finalNavLinks.contains(e.target) &&
+      !finalHamburger.contains(e.target)
     ) {
-      hamburger.classList.remove("active");
-      navLinks.classList.remove("active");
+      finalHamburger.classList.remove("active");
+      finalNavLinks.classList.remove("active");
       document.body.style.overflow = "";
     }
   });
@@ -535,8 +577,10 @@ function initLazyLoading() {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           const img = entry.target;
-          img.src = img.dataset.src;
-          img.classList.remove("lazy");
+          if (img.dataset.src) {
+            img.src = img.dataset.src;
+            img.classList.remove("lazy");
+          }
           imageObserver.unobserve(img);
         }
       });
@@ -572,6 +616,9 @@ function showError(type) {
 // ============================================
 function init() {
   console.log("🚀 Initializing Karya Anak Emas website...");
+  if (isCatalogPage) {
+    console.log("📄 Catalog page detected - some features will be disabled");
+  }
 
   // Wait for components to load first
   if (document.readyState === "loading") {
@@ -584,11 +631,11 @@ function init() {
 }
 
 function loadDataAndInit() {
-  // Load data
+  // Load data (katalog.js akan handle sendiri untuk halaman katalog)
   loadProducts();
   loadGallery();
 
-  // Initialize features
+  // Initialize features (semua tetap jalan kecuali filter produk)
   initNavbarScroll();
   initHamburger();
   initSmoothScroll();

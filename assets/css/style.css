@@ -258,8 +258,7 @@ h3 {
 
 /* ---------- PAGE HEADER ---------- */
 .page-header {
-  /* background: linear-gradient(135deg, #0B1E3C 0%, #1A2F4E 100%); */
-  background: #aadcf2;
+  background: linear-gradient(135deg, #0b1e3c 0%, #1a2f4e 100%);
   padding: 140px 0 60px;
   text-align: center;
   color: white;
@@ -291,7 +290,11 @@ h3 {
   }
 }
 
-/* ---------- HERO SECTION ---------- */
+/* ============================================
+   HERO SECTION
+   ============================================ */
+
+/* Hero Base */
 .hero {
   position: relative;
   min-height: 100vh;
@@ -299,71 +302,104 @@ h3 {
   align-items: center;
   justify-content: center;
   text-align: center;
-  background: linear-gradient(135deg, #0b1e3c 0%, #122744 50%, #0b1e3c 100%);
   overflow: hidden;
 }
 
-.hero-bg-gradient {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: radial-gradient(
-    circle at 30% 20%,
-    rgba(212, 175, 55, 0.08) 0%,
-    transparent 70%
-  );
-}
-
-.hero-pattern {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23D4AF37' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-}
-
-.hero-content {
+/* Hero with Background Image */
+.hero-with-bg {
   position: relative;
-  z-index: 2;
-  max-width: 900px;
-  padding: 0 20px;
 }
 
+/* Background Image - dengan efek zoom paralax ringan */
+.hero-bg-image {
+  position: absolute;
+  top: -5%;
+  left: -5%;
+  width: 110%;
+  height: 110%;
+  background-image: url("../images/bg.JPEG");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  animation: heroZoom 20s ease-out infinite alternate;
+  z-index: 0;
+}
+
+/* Zoom animation untuk efek dramatis */
+@keyframes heroZoom {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.08);
+  }
+}
+
+/* Gradient Overlay - biru ke ungu (modern) */
+.hero-overlay-gradient {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    135deg,
+    rgba(11, 30, 60, 0.75) 0%,
+    rgba(26, 47, 78, 0.65) 50%,
+    rgba(11, 30, 60, 0.8) 100%
+  );
+  z-index: 1;
+}
+
+/* Dark Overlay - agar teks lebih terbaca */
+.hero-overlay-dark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.3);
+  z-index: 1;
+}
+
+/* Pattern Overlay - tekstur halus */
+.hero-pattern-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23D4AF37' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat;
+  z-index: 1;
+  opacity: 0.5;
+}
+
+/* Glass Effect di badge */
 .hero-badge {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(10px);
-  padding: 8px 20px;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  padding: 8px 24px;
   border-radius: 50px;
-  font-size: 0.8rem;
+  font-size: 0.85rem;
   margin-bottom: 30px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  z-index: 2;
+  position: relative;
 }
 
-.badge-dot {
-  width: 8px;
-  height: 8px;
-  background: #25d366;
-  border-radius: 50%;
-  display: inline-block;
-  animation: pulse 2s infinite;
-}
-
-@keyframes pulse {
-  0%,
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.5;
-    transform: scale(1.2);
-  }
+/* Content harus di atas semua overlay */
+.hero-content {
+  position: relative;
+  z-index: 10;
+  max-width: 900px;
+  padding: 0 20px;
 }
 
 .hero-title {
@@ -371,23 +407,22 @@ h3 {
   font-weight: 700;
   margin-bottom: 20px;
   color: white;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+  z-index: 2;
+  position: relative;
 }
 
 .hero-desc {
   font-size: 1.2rem;
-  opacity: 0.9;
+  opacity: 0.95;
   margin-bottom: 40px;
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(255, 255, 255, 0.95);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.2);
+  z-index: 2;
+  position: relative;
 }
 
-.hero-buttons {
-  display: flex;
-  gap: 16px;
-  justify-content: center;
-  flex-wrap: wrap;
-}
-
+/* Scroll indicator tetap di atas */
 .hero-scroll-indicator {
   position: absolute;
   bottom: 30px;
@@ -397,35 +432,236 @@ h3 {
   flex-direction: column;
   align-items: center;
   gap: 8px;
-  color: rgba(255, 255, 255, 0.6);
+  color: rgba(255, 255, 255, 0.8);
   font-size: 0.75rem;
   animation: bounce 2s infinite;
+  z-index: 10;
+  cursor: pointer;
 }
 
-@keyframes bounce {
-  0%,
-  100% {
-    transform: translateX(-50%) translateY(0);
-  }
-  50% {
-    transform: translateX(-50%) translateY(10px);
-  }
-}
-
+/* Responsive adjustments */
 @media (max-width: 768px) {
   .hero-title {
     font-size: 2.5rem;
   }
+
   .hero-desc {
     font-size: 1rem;
   }
+
+  .hero-badge {
+    font-size: 0.7rem;
+    padding: 6px 16px;
+  }
+
   .hero-buttons {
     flex-direction: column;
     align-items: center;
+    gap: 12px;
+  }
+
+  .hero-buttons a {
+    width: 80%;
+    justify-content: center;
+  }
+
+  .hero-overlay-gradient {
+    background: linear-gradient(
+      135deg,
+      rgba(11, 30, 60, 0.85) 0%,
+      rgba(26, 47, 78, 0.75) 100%
+    );
   }
 }
 
-/* ---------- ABOUT PREVIEW ---------- */
+/* Untuk layar lebih kecil */
+@media (max-width: 480px) {
+  .hero-title {
+    font-size: 2rem;
+  }
+
+  .hero-desc br {
+    display: none;
+  }
+}
+
+/* ============================================
+   TENTANG KAMI PAGE - HERO
+   ============================================ */
+
+/* Hero About - dengan background image sama seperti halaman utama */
+.hero-about {
+  position: relative;
+  background-image: url("../images/bg.JPEG");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  padding: 140px 0 80px;
+  text-align: center;
+  color: white;
+}
+
+.hero-about::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    135deg,
+    rgba(11, 30, 60, 0.85) 0%,
+    rgba(26, 47, 78, 0.75) 100%
+  );
+  z-index: 1;
+}
+
+.hero-about .container {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-about h1 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.hero-about .page-header-line {
+  width: 80px;
+  height: 3px;
+  background: #d4af37;
+  margin: 20px auto;
+}
+
+/* ============================================
+   TENTANG KAMI PAGE - CONTENT CARD
+   ============================================ */
+
+/* Card konten yang melayang di atas hero */
+.sejarah-content {
+  background: white;
+  border-radius: 24px;
+  padding: 40px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+  margin-top: -60px;
+  position: relative;
+  z-index: 10;
+}
+
+.sejarah-content h3 {
+  color: #0b1e3c;
+  font-size: 1.5rem;
+  margin: 30px 0 15px 0;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #d4af37;
+  display: inline-block;
+}
+
+.sejarah-content h3:first-of-type {
+  margin-top: 0;
+}
+
+.sejarah-content p {
+  line-height: 1.8;
+  color: #444;
+  margin-bottom: 20px;
+  text-align: justify;
+}
+
+/* Quote block */
+.quote-block {
+  background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+  border-left: 4px solid #d4af37;
+  padding: 30px;
+  margin: 30px 0;
+  border-radius: 16px;
+  font-style: italic;
+  color: #555;
+  font-size: 1.05rem;
+}
+
+/* Timeline list */
+.timeline-list {
+  list-style: none;
+  padding: 0;
+}
+
+.timeline-list li {
+  padding: 15px 0;
+  border-bottom: 1px solid #eee;
+  display: flex;
+  gap: 15px;
+}
+
+.timeline-year {
+  font-weight: 700;
+  color: #d4af37;
+  min-width: 80px;
+  font-size: 1.1rem;
+}
+
+.timeline-desc {
+  color: #555;
+  line-height: 1.6;
+}
+
+/* Stat mini untuk tentang page */
+.stat-mini {
+  display: flex;
+  gap: 30px;
+  margin-top: 30px;
+  flex-wrap: wrap;
+}
+
+.stat-mini-item {
+  text-align: center;
+  background: rgba(212, 175, 55, 0.1);
+  padding: 15px 25px;
+  border-radius: 16px;
+  flex: 1;
+}
+
+.stat-mini-number {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #d4af37;
+  display: block;
+}
+
+.stat-mini-label {
+  font-size: 0.8rem;
+  color: #666;
+}
+
+/* Responsive untuk tentang page */
+@media (max-width: 768px) {
+  .sejarah-content {
+    padding: 25px;
+    margin-top: -40px;
+  }
+
+  .hero-about h1 {
+    font-size: 2rem;
+  }
+
+  .timeline-list li {
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .stat-mini {
+    flex-direction: column;
+  }
+
+  .quote-block {
+    padding: 20px;
+  }
+}
+
+/* ============================================
+   ABOUT PREVIEW (HOMEPAGE)
+   ============================================ */
+
 .about-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -490,7 +726,10 @@ h3 {
   }
 }
 
-/* ---------- PILLARS 3 PILAR ---------- */
+/* ============================================
+   PILLARS 3 PILAR
+   ============================================ */
+
 .pillars {
   background: linear-gradient(135deg, #f8f8f8 0%, #ffffff 100%);
 }
@@ -540,7 +779,10 @@ h3 {
   line-height: 1.6;
 }
 
-/* ---------- PRODUCT GRID ---------- */
+/* ============================================
+   PRODUCT GRID
+   ============================================ */
+
 .product-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
@@ -757,7 +999,10 @@ h3 {
   letter-spacing: 1px;
 }
 
-/* ---------- FLOATING WHATSAPP ---------- */
+/* ============================================
+   FLOATING WHATSAPP BUTTON
+   ============================================ */
+
 .floating-wa {
   position: fixed;
   bottom: 30px;
@@ -801,7 +1046,10 @@ h3 {
   visibility: visible;
 }
 
-/* ---------- CONTACT PAGE ---------- */
+/* ============================================
+   CONTACT PAGE
+   ============================================ */
+
 .kontak-wa-card {
   background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
   border-radius: 32px;
@@ -1289,6 +1537,365 @@ h3 {
   }
 }
 
+@keyframes bounce {
+  0%,
+  100% {
+    transform: translateX(-50%) translateY(0);
+  }
+  50% {
+    transform: translateX(-50%) translateY(10px);
+  }
+}
+
 .fade-in-up {
   animation: fadeInUp 0.6s ease forwards;
+}
+
+/* ============================================
+   KATALOG PAGE - ENHANCED STYLES
+   ============================================ */
+
+/* Hero Background untuk halaman katalog */
+.catalog-hero {
+  position: relative;
+  background-image: url("../images/bg.JPEG");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  padding: 140px 0 80px;
+  text-align: center;
+  color: white;
+}
+
+.catalog-hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    135deg,
+    rgba(11, 30, 60, 0.85) 0%,
+    rgba(26, 47, 78, 0.75) 100%
+  );
+  z-index: 1;
+}
+
+.catalog-hero .container {
+  position: relative;
+  z-index: 2;
+}
+
+.catalog-hero h1 {
+  font-size: 2.8rem;
+  margin-bottom: 16px;
+}
+
+.catalog-hero .page-header-line {
+  width: 80px;
+  height: 3px;
+  background: #d4af37;
+  margin: 20px auto;
+}
+
+/* Enhanced Product Card */
+.product-card {
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.2, 0, 0, 1);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  cursor: pointer;
+  position: relative;
+}
+
+.product-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 25px 40px -12px rgba(0, 0, 0, 0.2);
+  border-color: rgba(212, 175, 55, 0.3);
+}
+
+.product-image-container {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 3/4;
+}
+
+.product-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.product-card:hover img {
+  transform: scale(1.08);
+}
+
+/* Overlay pada gambar saat hover */
+.product-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(11, 30, 60, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.product-card:hover .product-overlay {
+  opacity: 1;
+}
+
+.wa-icon-overlay {
+  width: 50px;
+  height: 50px;
+  background: #25d366;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  color: white;
+  transform: scale(0.8);
+  transition: transform 0.3s ease;
+}
+
+.product-card:hover .wa-icon-overlay {
+  transform: scale(1);
+}
+
+/* Product Info */
+.product-info {
+  padding: 20px;
+  text-align: center;
+  background: white;
+}
+
+.product-code {
+  font-family: "Monaco", "Courier New", monospace;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #0b1e3c;
+  margin-bottom: 12px;
+  letter-spacing: 0.5px;
+}
+
+/* Tombol WhatsApp di card */
+.btn-wa-card {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+  color: white;
+  padding: 10px 20px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-family: "Inter", sans-serif;
+  font-weight: 600;
+  font-size: 0.85rem;
+  transition: all 0.3s ease;
+  width: 100%;
+  margin-top: 12px;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-wa-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4);
+}
+
+.btn-wa-card i {
+  font-size: 1rem;
+}
+
+/* Pagination */
+.pagination-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-top: 60px;
+  flex-wrap: wrap;
+}
+
+.pagination-btn {
+  background: white;
+  border: 1px solid #e0e0e0;
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-family: "Inter", sans-serif;
+  font-weight: 500;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: #333;
+  min-width: 44px;
+}
+
+.pagination-btn:hover {
+  border-color: #d4af37;
+  background: rgba(212, 175, 55, 0.05);
+  transform: translateY(-2px);
+}
+
+.pagination-btn.active {
+  background: #d4af37;
+  border-color: #d4af37;
+  color: #0b1e3c;
+}
+
+.pagination-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pagination-nav {
+  background: white;
+  border: 1px solid #e0e0e0;
+  padding: 10px 20px;
+  border-radius: 12px;
+  font-family: "Inter", sans-serif;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: #333;
+}
+
+.pagination-nav:hover:not(:disabled) {
+  border-color: #d4af37;
+  background: rgba(212, 175, 55, 0.05);
+  transform: translateY(-2px);
+}
+
+.pagination-nav:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pagination-info {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 0.85rem;
+  color: #888;
+}
+
+/* Responsive untuk katalog */
+@media (max-width: 768px) {
+  .catalog-hero {
+    padding: 120px 0 50px;
+  }
+
+  .catalog-hero h1 {
+    font-size: 2rem;
+  }
+
+  .product-code {
+    font-size: 0.85rem;
+  }
+
+  .btn-wa-card {
+    padding: 8px 16px;
+    font-size: 0.8rem;
+  }
+
+  .pagination-btn,
+  .pagination-nav {
+    padding: 6px 12px;
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .product-info {
+    padding: 15px;
+  }
+
+  .product-code {
+    font-size: 0.75rem;
+  }
+
+  .pagination-container {
+    gap: 8px;
+  }
+
+  .pagination-btn {
+    min-width: 36px;
+    padding: 6px 10px;
+  }
+}
+
+/* ============================================
+   KONTAK PAGE - HERO WITH BACKGROUND
+   ============================================ */
+
+/* Hero untuk halaman kontak */
+.kontak-hero {
+  position: relative;
+  background-image: url("../images/bg.JPEG");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  padding: 140px 0 80px;
+  text-align: center;
+  color: white;
+}
+
+.kontak-hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    135deg,
+    rgba(11, 30, 60, 0.85) 0%,
+    rgba(26, 47, 78, 0.75) 100%
+  );
+  z-index: 1;
+}
+
+.kontak-hero .container {
+  position: relative;
+  z-index: 2;
+}
+
+.kontak-hero h1 {
+  font-size: 2.8rem;
+  margin-bottom: 16px;
+}
+
+.kontak-hero .page-header-line {
+  width: 80px;
+  height: 3px;
+  background: #d4af37;
+  margin: 20px auto;
+}
+
+.kontak-hero p {
+  font-size: 1.1rem;
+  opacity: 0.9;
+}
+
+/* Responsive untuk kontak hero */
+@media (max-width: 768px) {
+  .kontak-hero {
+    padding: 120px 0 50px;
+  }
+
+  .kontak-hero h1 {
+    font-size: 2rem;
+  }
+
+  .kontak-hero p {
+    font-size: 1rem;
+  }
 }

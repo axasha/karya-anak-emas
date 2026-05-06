@@ -1,34 +1,33 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Katalog Produk - Karya Anak Emas</title>
-    <meta name="description" content="Koleksi eksklusif Batik dan Lukisan dari Karya Anak Emas Yogyakarta. Produk premium dengan cerita moral.">
-    
+    <meta name="description" content="Koleksi eksklusif Batik dari Karya Anak Emas Yogyakarta. Produk premium dengan kualitas terbaik." />
+
     <!-- Fonts Professional -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
     <!-- Font Awesome 6 -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/style.css" />
 </head>
 <body>
-
     <div id="navbar-container"></div>
 
     <main class="page-catalog">
-        <!-- Page Header -->
-        <section class="page-header">
+        <!-- Page Header with Background Image -->
+        <section class="catalog-hero">
             <div class="container">
                 <div class="page-header-content">
                     <h1>Katalog Produk</h1>
                     <div class="page-header-line"></div>
-                    <p>Koleksi eksklusif dari tangan-tangan terampil Yogyakarta</p>
+                    <p>Koleksi eksklusif Batik berkualitas dari tangan terampil Yogyakarta</p>
                 </div>
             </div>
         </section>
@@ -62,8 +61,12 @@
                     </div>
                 </div>
 
+                <!-- Pagination -->
+                <div class="pagination-container" id="paginationContainer"></div>
+                <div class="pagination-info" id="paginationInfo"></div>
+
                 <!-- Empty State -->
-                <div class="empty-state" id="emptyState" style="display: none;">
+                <div class="empty-state" id="emptyState" style="display: none">
                     <i class="fas fa-box-open"></i>
                     <h3>Belum ada produk</h3>
                     <p>Silakan cek kembali nanti atau hubungi kami untuk informasi lebih lanjut.</p>
@@ -76,13 +79,14 @@
     <div id="footer-container"></div>
 
     <!-- Floating WhatsApp Button -->
-    <a href="https://wa.me/6281234567890" class="floating-wa" id="floatingWa">
+    <a href="https://wa.me/6285710755809" class="floating-wa" id="floatingWa">
         <i class="fab fa-whatsapp"></i>
         <span class="wa-tooltip">Chat via WhatsApp</span>
     </a>
 
     <!-- Scripts -->
     <script src="../assets/js/loader.js"></script>
+    <script src="../assets/js/katalog.js"></script>
     <script src="../assets/js/main.js"></script>
 </body>
 </html>
