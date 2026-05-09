@@ -1,107 +1,90 @@
 [
   {
     "id": 1,
-    "image": "https://images.unsplash.com/photo-1589574493324-1b48bae682f2?w=600&h=800&fit=crop",
-    "category": "produk",
-    "title": "Batik Tulis Parang",
-    "description": "Proses pembuatan batik tulis dengan canting tradisional"
+    "type": "image",
+    "image": "../assets/images/galeri/1.jpg",
+    "title": "Proses Membatik",
+    "description": "Dokumentasi proses pembelajaran dan kreativitas peserta."
   },
   {
     "id": 2,
-    "image": "https://images.unsplash.com/photo-1611416512684-0231365fe419?w=600&h=800&fit=crop",
-    "category": "produk",
-    "title": "Batik Kawung Premium",
-    "description": "Motif kawung klasik dengan warna alam"
+    "type": "image",
+    "image": "../assets/images/galeri/2.jpg",
+    "title": "Proses Membatik",
+    "description": "Dokumentasi proses pembelajaran dan kreativitas peserta."
   },
   {
     "id": 3,
-    "image": "https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?w=600&h=800&fit=crop",
-    "category": "produk",
-    "title": "Lukisan Bunga Sakura",
-    "description": "Lukisan akrilik dengan tema bunga sakura"
+    "type": "image",
+    "image": "../assets/images/galeri/3.jpg",
+    "title": "Proses Membatik",
+    "description": "Dokumentasi proses pembelajaran dan kreativitas peserta."
   },
   {
     "id": 4,
-    "image": "https://images.unsplash.com/photo-1580137189272-c9379f8864fd?w=600&h=800&fit=crop",
-    "category": "produk",
-    "title": "Pemandangan Merapi",
-    "description": "Lukisan pemandangan Gunung Merapi"
+    "type": "image",
+    "image": "../assets/images/galeri/4.jpg",
+    "title": "Proses Membatik",
+    "description": "Dokumentasi proses pembelajaran dan kreativitas peserta."
   },
   {
     "id": 5,
-    "image": "https://images.unsplash.com/photo-1556905055-8f358a7a47b2?w=600&h=800&fit=crop",
-    "category": "kegiatan",
-    "title": "Pelatihan Membatik",
-    "description": "Para ibu belajar teknik membatik di sanggar"
+    "type": "image",
+    "image": "../assets/images/galeri/5.jpg",
+    "title": "Proses Membatik",
+    "description": "Dokumentasi proses pembelajaran dan kreativitas peserta."
   },
   {
     "id": 6,
-    "image": "https://images.unsplash.com/photo-1543269865-cbf427effbad?w=600&h=800&fit=crop",
-    "category": "kegiatan",
-    "title": "Workshop Lukisan",
-    "description": "Sesi workshop lukisan bersama pemuda binaan"
+    "type": "image",
+    "image": "../assets/images/galeri/6.jpg",
+    "title": "Proses Membatik",
+    "description": "Dokumentasi proses pembelajaran dan kreativitas peserta."
   },
   {
     "id": 7,
-    "image": "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?w=600&h=800&fit=crop",
-    "category": "workshop",
-    "title": "Pameran Produk",
-    "description": "Pameran tahunan Karya Anak Emas di Bentara Budaya"
+    "type": "image",
+    "image": "../assets/images/galeri/7.jpg",
+    "title": "Proses Membatik",
+    "description": "Dokumentasi proses pembelajaran dan kreativitas peserta."
   },
   {
     "id": 8,
-    "image": "https://images.unsplash.com/photo-1558002038-1055907df827?w=600&h=800&fit=crop",
-    "category": "workshop",
-    "title": "Demo Membatik",
-    "description": "Demonstrasi membatik untuk umum"
+    "type": "image",
+    "image": "../assets/images/galeri/8.jpg",
+    "title": "Proses Membatik",
+    "description": "Dokumentasi proses pembelajaran dan kreativitas peserta."
   },
   {
     "id": 9,
-    "image": "https://images.unsplash.com/photo-1531206715517-5c0ba140b2b8?w=600&h=800&fit=crop",
-    "category": "kegiatan",
-    "title": "Kunjungan Dinas",
-    "description": "Kunjungan dari Dinas Pariwisata DIY"
+    "type": "image",
+    "image": "../assets/images/galeri/9.jpg",
+    "title": "Proses Membatik",
+    "description": "Dokumentasi proses pembelajaran dan kreativitas peserta."
   },
-  {
-    "id": 10,
-    "image": "https://images.unsplash.com/photo-1544717305-38a8742a8b1f?w=600&h=800&fit=crop",
-    "category": "kegiatan",
-    "title": "Serah Terima Produk",
-    "description": "Penyerahan produk pesanan corporate"
-  },
-  {
-    "id": 11,
-    "image": "https://images.unsplash.com/photo-1516508461555-7234b7bb2d11?w=600&h=800&fit=crop",
-    "category": "workshop",
-    "title": "Pelatihan Manajemen",
-    "description": "Pelatihan manajemen usaha untuk artisan"
-  },
-  {
-    "id": 12,
-    "image": "https://images.unsplash.com/photo-1529336953128-a85760f58cb5?w=600&h=800&fit=crop",
-    "category": "produk",
-    "title": "Koleksi Batik Terbaru",
-    "description": "Peluncuran koleksi batik edisi terbatas"
-  },
+
   {
     "id": 13,
-    "image": "https://images.unsplash.com/photo-1558807179-773e122f2a27?w=600&h=800&fit=crop",
-    "category": "kegiatan",
-    "title": "Bazar Produk",
-    "description": "Partisipasi dalam bazar UMKM Yogyakarta"
+    "type": "video",
+    "videoId": "dQw4w9WgXcQ",
+    "thumbnail": "../assets/galeri/video1.jpg",
+    "title": "Proses Membatik Tulis",
+    "description": "Video tutorial proses membatik tulis dari awal hingga akhir"
   },
   {
     "id": 14,
-    "image": "https://images.unsplash.com/photo-1518098268026-4e89f1a2cd8e?w=600&h=800&fit=crop",
-    "category": "produk",
-    "title": "Lukisan Abstrak",
-    "description": "Koleksi lukisan abstrak terbaru"
+    "type": "video",
+    "videoId": "dQw4w9WgXcQ",
+    "thumbnail": "../assets/galeri/video2.jpg",
+    "title": "Workshop Lukisan Bersama Artisan",
+    "description": "Serunya workshop lukisan bersama para artisan"
   },
   {
     "id": 15,
-    "image": "https://images.unsplash.com/photo-1551117177-7e8be48a6b08?w=600&h=800&fit=crop",
-    "category": "workshop",
-    "title": "Pelatihan Desain",
-    "description": "Pelatihan desain motif batik"
+    "type": "video",
+    "videoId": "dQw4w9WgXcQ",
+    "thumbnail": "../assets/galeri/video3.jpg",
+    "title": "Pameran Karya Anak Emas 2024",
+    "description": "Dokumentasi pameran tahunan Karya Anak Emas"
   }
 ]
