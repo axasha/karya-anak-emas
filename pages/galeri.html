@@ -39,8 +39,8 @@
     <div id="navbar-container"></div>
 
     <main class="page-galeri">
-      <!-- Page Header -->
-      <section class="page-header">
+      <!-- Page Header with Background Image -->
+      <section class="galeri-hero">
         <div class="container">
           <div class="page-header-content">
             <h1>Galeri</h1>
@@ -50,31 +50,11 @@
         </div>
       </section>
 
-      <!-- Gallery Filter -->
+      <!-- Gallery Section (Tanpa Filter) -->
       <section class="section gallery-section">
         <div class="container">
-          <div class="gallery-filter-bar">
-            <button class="gallery-filter-btn active" data-filter="all">
-              <i class="fas fa-images"></i>
-              <span>Semua</span>
-            </button>
-            <button class="gallery-filter-btn" data-filter="produk">
-              <i class="fas fa-gem"></i>
-              <span>Produk</span>
-            </button>
-            <button class="gallery-filter-btn" data-filter="kegiatan">
-              <i class="fas fa-users"></i>
-              <span>Kegiatan</span>
-            </button>
-            <button class="gallery-filter-btn" data-filter="workshop">
-              <i class="fas fa-palette"></i>
-              <span>Workshop</span>
-            </button>
-          </div>
-
-          <!-- Masonry Gallery Grid -->
+          <!-- Gallery Grid -->
           <div class="gallery-grid" id="galleryGrid">
-            <!-- JS akan load gallery dari JSON -->
             <div class="loader-grid">
               <div class="loader-card"></div>
               <div class="loader-card"></div>
@@ -107,51 +87,12 @@
             <h2>Video <span class="gold-text">Kegiatan</span></h2>
             <div class="section-divider"></div>
           </div>
-          <div class="video-grid">
-            <div class="video-card">
-              <div
-                class="video-thumbnail"
-                data-video="https://www.youtube.com/embed/dQw4w9WgXcQ"
-              >
-                <img
-                  src="https://picsum.photos/id/20/400/250"
-                  alt="Proses Membatik"
-                />
-                <div class="play-icon">
-                  <i class="fas fa-play"></i>
-                </div>
-              </div>
-              <div class="video-caption">Proses Membatik Tulis</div>
-            </div>
-            <div class="video-card">
-              <div
-                class="video-thumbnail"
-                data-video="https://www.youtube.com/embed/dQw4w9WgXcQ"
-              >
-                <img
-                  src="https://picsum.photos/id/22/400/250"
-                  alt="Workshop Lukisan"
-                />
-                <div class="play-icon">
-                  <i class="fas fa-play"></i>
-                </div>
-              </div>
-              <div class="video-caption">Workshop Lukisan Bersama Artisan</div>
-            </div>
-            <div class="video-card">
-              <div
-                class="video-thumbnail"
-                data-video="https://www.youtube.com/embed/dQw4w9WgXcQ"
-              >
-                <img
-                  src="https://picsum.photos/id/26/400/250"
-                  alt="Pameran Produk"
-                />
-                <div class="play-icon">
-                  <i class="fas fa-play"></i>
-                </div>
-              </div>
-              <div class="video-caption">Pameran Karya Anak Emas 2024</div>
+          <div class="video-grid" id="videoGrid">
+            <!-- Video akan di-load dari gallery.json -->
+            <div class="loader-grid">
+              <div class="loader-card"></div>
+              <div class="loader-card"></div>
+              <div class="loader-card"></div>
             </div>
           </div>
         </div>
@@ -192,6 +133,7 @@
     <!-- Scripts -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/js/lightbox.min.js"></script>
     <script src="../assets/js/loader.js"></script>
+    <script src="../assets/js/galeri.js"></script>
     <script src="../assets/js/main.js"></script>
   </body>
 </html>

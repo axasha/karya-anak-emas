@@ -101,6 +101,9 @@ h3 {
 }
 
 /* ---------- BUTTONS ---------- */
+.btn-home {
+  margin-bottom: 10px;
+}
 .btn-primary {
   display: inline-flex;
   align-items: center;
@@ -317,7 +320,7 @@ h3 {
   left: -5%;
   width: 110%;
   height: 110%;
-  background-image: url("../images/bg.JPEG");
+  background-image: url("../images/bg.jpg");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -492,7 +495,7 @@ h3 {
 /* Hero About - dengan background image sama seperti halaman utama */
 .hero-about {
   position: relative;
-  background-image: url("../images/bg.JPEG");
+  background-image: url("../images/bg.jpg");
   background-size: cover;
   background-position: center;
   background-attachment: fixed;
@@ -1558,7 +1561,7 @@ h3 {
 /* Hero Background untuk halaman katalog */
 .catalog-hero {
   position: relative;
-  background-image: url("../images/bg.JPEG");
+  background-image: url("../images/bg.jpg");
   background-size: cover;
   background-position: center;
   background-attachment: fixed;
@@ -1839,7 +1842,7 @@ h3 {
 /* Hero untuk halaman kontak */
 .kontak-hero {
   position: relative;
-  background-image: url("../images/bg.JPEG");
+  background-image: url("../images/bg.jpg");
   background-size: cover;
   background-position: center;
   background-attachment: fixed;
@@ -2160,4 +2163,273 @@ h3 {
   background: #d4af37;
   border-color: #d4af37;
   color: #0b1e3c;
+}
+
+/* ============================================
+   GALERI PAGE - HERO WITH BACKGROUND
+   ============================================ */
+
+/* Hero untuk halaman galeri */
+.galeri-hero {
+  position: relative;
+  background-image: url("../images/bg.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  padding: 140px 0 80px;
+  text-align: center;
+  color: white;
+}
+
+.galeri-hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    135deg,
+    rgba(11, 30, 60, 0.85) 0%,
+    rgba(26, 47, 78, 0.75) 100%
+  );
+  z-index: 1;
+}
+
+.galeri-hero .container {
+  position: relative;
+  z-index: 2;
+}
+
+.galeri-hero h1 {
+  font-size: 2.8rem;
+  margin-bottom: 16px;
+}
+
+.galeri-hero .page-header-line {
+  width: 80px;
+  height: 3px;
+  background: #d4af37;
+  margin: 20px auto;
+}
+
+.galeri-hero p {
+  font-size: 1.1rem;
+  opacity: 0.9;
+}
+
+/* Responsive galeri hero */
+@media (max-width: 768px) {
+  .galeri-hero {
+    padding: 120px 0 50px;
+  }
+  .galeri-hero h1 {
+    font-size: 2rem;
+  }
+  .galeri-hero p {
+    font-size: 1rem;
+  }
+}
+
+/* ============================================
+   GALERI GRID STYLES
+   ============================================ */
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+.gallery-item {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  aspect-ratio: 4 / 3;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.08);
+}
+
+.gallery-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+  padding: 20px;
+  color: white;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  transform: translateY(20px);
+  transition: all 0.3s ease;
+}
+
+.gallery-item:hover .gallery-overlay {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.gallery-overlay h4 {
+  font-size: 1rem;
+  margin-bottom: 4px;
+  color: #d4af37;
+}
+
+.gallery-overlay p {
+  font-size: 0.7rem;
+  opacity: 0.9;
+  margin-bottom: 8px;
+}
+
+.gallery-overlay i {
+  font-size: 1.2rem;
+  color: white;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 8px;
+  border-radius: 50%;
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
+/* ============================================
+   VIDEO SECTION STYLES
+   ============================================ */
+
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 30px;
+}
+
+.video-card {
+  cursor: pointer;
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+}
+
+.video-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+}
+
+.video-thumbnail {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.video-thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.video-card:hover .video-thumbnail img {
+  transform: scale(1.05);
+}
+
+.play-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60px;
+  height: 60px;
+  background: rgba(212, 175, 55, 0.9);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  color: #0b1e3c;
+  transition: all 0.3s ease;
+}
+
+.video-card:hover .play-icon {
+  transform: translate(-50%, -50%) scale(1.1);
+  background: #d4af37;
+}
+
+.video-caption {
+  padding: 16px;
+  text-align: center;
+}
+
+.video-caption h4 {
+  font-size: 1rem;
+  margin-bottom: 6px;
+  color: #0b1e3c;
+}
+
+.video-caption p {
+  font-size: 0.75rem;
+  color: #888;
+  line-height: 1.4;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .gallery-grid {
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 16px;
+  }
+
+  .video-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .play-icon {
+    width: 45px;
+    height: 45px;
+    font-size: 18px;
+  }
+}
+
+/* ============================================
+   CUSTOM ORDER BADGE STYLES
+   ============================================ */
+
+.product-card-custom {
+  position: relative;
+  border: 2px solid #d4af37;
+  background: linear-gradient(135deg, #ffffff 0%, #fffef5 100%);
+}
+
+.product-badge-custom {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: linear-gradient(135deg, #d4af37 0%, #c49f2a 100%);
+  color: #0b1e3c;
+  padding: 5px 12px;
+  border-radius: 30px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  z-index: 10;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.product-card-custom .product-title {
+  color: #d4af37;
+}
+
+.product-card-custom:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 25px 40px -12px rgba(212, 175, 55, 0.3);
 }
