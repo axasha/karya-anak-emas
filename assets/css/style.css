@@ -1,6 +1,5 @@
 /* ============================================
    KARYA ANAK EMAS - MAIN STYLESHEET
-   Premium, Clean, Modern Design
    ============================================ */
 
 /* ---------- RESET & BASE ---------- */
@@ -313,7 +312,7 @@ h3 {
   position: relative;
 }
 
-/* Background Image - dengan efek zoom paralax ringan */
+/* Background Image  */
 .hero-bg-image {
   position: absolute;
   top: -5%;
@@ -328,7 +327,7 @@ h3 {
   z-index: 0;
 }
 
-/* Zoom animation untuk efek dramatis */
+/* Zoom animation  */
 @keyframes heroZoom {
   0% {
     transform: scale(1);
@@ -338,7 +337,7 @@ h3 {
   }
 }
 
-/* Gradient Overlay - biru ke ungu (modern) */
+/* Gradient Overlay  */
 .hero-overlay-gradient {
   position: absolute;
   top: 0;
@@ -354,7 +353,7 @@ h3 {
   z-index: 1;
 }
 
-/* Dark Overlay - agar teks lebih terbaca */
+/* Dark Overlay  */
 .hero-overlay-dark {
   position: absolute;
   top: 0;
@@ -365,7 +364,7 @@ h3 {
   z-index: 1;
 }
 
-/* Pattern Overlay - tekstur halus */
+/* Pattern Overlay */
 .hero-pattern-overlay {
   position: absolute;
   top: 0;
@@ -397,7 +396,7 @@ h3 {
   position: relative;
 }
 
-/* Content harus di atas semua overlay */
+/* Content  */
 .hero-content {
   position: relative;
   z-index: 10;
@@ -425,7 +424,7 @@ h3 {
   position: relative;
 }
 
-/* Scroll indicator tetap di atas */
+/* Scroll  */
 .hero-scroll-indicator {
   position: absolute;
   bottom: 30px;
@@ -492,7 +491,7 @@ h3 {
    TENTANG KAMI PAGE - HERO
    ============================================ */
 
-/* Hero About - dengan background image sama seperti halaman utama */
+/* Hero About  */
 .hero-about {
   position: relative;
   background-image: url("../images/bg.jpg");
@@ -540,7 +539,7 @@ h3 {
    TENTANG KAMI PAGE - CONTENT CARD
    ============================================ */
 
-/* Card konten yang melayang di atas hero */
+/* Card  */
 .sejarah-content {
   background: white;
   border-radius: 24px;
@@ -1963,7 +1962,7 @@ h3 {
   justify-content: center;
 }
 
-/* Mode contain - gambar tidak terpotong, full tampil */
+/* Mode contain  */
 .product-image-contain {
   aspect-ratio: 3 / 4;
 }
@@ -1976,12 +1975,11 @@ h3 {
   transition: transform 0.5s ease;
 }
 
-/* Hover effect tetap berfungsi */
+/* Hover effect  */
 .product-card:hover .product-image-contain img {
   transform: scale(1.03);
 }
 
-/* Background untuk gambar yang gagal load atau background putih */
 .product-image-container::before {
   content: "";
   position: absolute;
@@ -1998,7 +1996,6 @@ h3 {
   z-index: 1;
 }
 
-/* Overlay tetap di atas gambar */
 .product-overlay {
   position: absolute;
   top: 0;
@@ -2067,7 +2064,6 @@ h3 {
   position: relative;
 }
 
-/* Hapus pemotongan paksa dari CSS sebelumnya */
 .product-card-lukisan .product-desc {
   display: block !important;
   -webkit-line-clamp: unset !important;
@@ -2083,14 +2079,14 @@ h3 {
 }
 
 .desc-full {
-  display: none; /* Default disembunyikan oleh JS */
+  display: none; 
 }
 
 .desc-short {
   display: inline;
 }
 
-/* Tombol Baca Selengkapnya */
+
 .desc-readmore {
   display: inline-block;
   background: none;
@@ -2118,7 +2114,6 @@ h3 {
   display: inline;
 }
 
-/* Pastikan card fleksibel tingginya */
 .product-card-lukisan {
   height: auto;
   display: flex;
@@ -2135,12 +2130,11 @@ h3 {
   flex-shrink: 0;
 }
 
-/* Tombol WA tetap di bawah */
+
 .btn-wa-card {
   margin-top: auto;
 }
 
-/* Tombol Randomize & Filter (tetap sama) */
 .randomize-btn-catalog {
   transition: all 0.3s ease;
 }

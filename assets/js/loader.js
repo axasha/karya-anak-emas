@@ -1,10 +1,3 @@
-/**
- * KARYA ANAK EMAS - COMPONENT LOADER
- * Loads reusable components (navbar, footer) dynamically
- * Version: 1.0.0
- */
-
-// Configuration
 const COMPONENTS_CONFIG = {
   navbar: {
     id: "navbar-container",
@@ -18,7 +11,6 @@ const COMPONENTS_CONFIG = {
   },
 };
 
-// Detect current path depth
 function getPathDepth() {
   const path = window.location.pathname;
   const isInPages = path.includes("/pages/");
@@ -33,7 +25,6 @@ function getPathDepth() {
   return "root";
 }
 
-// Get correct component path
 function getComponentPath(componentName) {
   const depth = getPathDepth();
   const component = COMPONENTS_CONFIG[componentName];
@@ -46,7 +37,6 @@ function getComponentPath(componentName) {
   return component.path;
 }
 
-// Load single component
 async function loadComponent(componentName) {
   return new Promise(async (resolve, reject) => {
     const component = COMPONENTS_CONFIG[componentName];
@@ -96,7 +86,6 @@ async function loadComponent(componentName) {
     } catch (error) {
       console.error(`❌ Failed to load ${componentName}:`, error);
 
-      // Show fallback content
       container.innerHTML = `<div style="padding: 20px; text-align: center; background: #f5f5f5;">
                 <p>⚠️ Gagal memuat ${componentName}. Silakan refresh halaman.</p>
             </div>`;

@@ -1,22 +1,9 @@
-/**
- * KARYA ANAK EMAS - GALERI.JS
- * Handles gallery display, load more functionality, and video modal
- * Version: 1.0.0
- */
-
-// ============================================
-// KONFIGURASI
-// ============================================
 let galleryData = [];
 let itemsToShow = 12;
 let itemsPerLoad = 6;
 
 // Base path
 const imagePath = "../assets/galeri/";
-
-// ============================================
-// MEMUAT DATA GALERI
-// ============================================
 
 async function loadGalleryData() {
   try {
@@ -39,7 +26,6 @@ async function loadGalleryData() {
 
     console.log("✅ Gallery data loaded:", galleryData.length);
 
-    // Pisahkan gambar dan video
     separateImagesAndVideos();
 
     // Render
@@ -80,7 +66,6 @@ function getFallbackGalleryData() {
   ];
 }
 
-// Pisahkan gambar dan video
 let imageItems = [];
 let videoItems = [];
 
@@ -91,10 +76,6 @@ function separateImagesAndVideos() {
     `📸 Images: ${imageItems.length}, 🎥 Videos: ${videoItems.length}`,
   );
 }
-
-// ============================================
-// RENDER GALERI GAMBAR
-// ============================================
 
 function renderGallery() {
   const container = document.getElementById("galleryGrid");
@@ -150,10 +131,6 @@ function updateLoadMoreButton(totalItems) {
   }
 }
 
-// ============================================
-// RENDER VIDEO
-// ============================================
-
 function renderVideos() {
   const container = document.getElementById("videoGrid");
   if (!container) return;
@@ -199,10 +176,6 @@ function handleVideoClick(e) {
   openVideoModal(videoId);
 }
 
-// ============================================
-// VIDEO MODAL
-// ============================================
-
 const modal = document.getElementById("videoModal");
 const iframe = document.getElementById("videoIframe");
 const closeBtn = document.querySelector(".video-modal-close");
@@ -237,10 +210,6 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
-// ============================================
-// LOAD MORE FUNCTIONALITY
-// ============================================
-
 function initLoadMore() {
   const loadMoreBtn = document.getElementById("loadMoreBtn");
   if (!loadMoreBtn) return;
@@ -254,10 +223,6 @@ function handleLoadMore() {
   renderGallery();
 }
 
-// ============================================
-// UTILITY FUNCTIONS
-// ============================================
-
 function escapeHtml(str) {
   if (!str) return "";
   return str.replace(/[&<>]/g, function (m) {
@@ -267,10 +232,6 @@ function escapeHtml(str) {
     return m;
   });
 }
-
-// ============================================
-// INITIALIZATION
-// ============================================
 
 function initGallery() {
   console.log("📸 Initializing gallery...");

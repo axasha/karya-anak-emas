@@ -1,14 +1,3 @@
-/**
- * KARYA ANAK EMAS - KATALOG.JS
- * Handles product catalog, pagination, and filtering
- * Version: 9.0.0 (Custom Order Selalu Terlihat di Setiap Halaman)
- */
-// ============================================
-// DATA PRODUK
-// ============================================
-
-// Data Batik (kode produk + harga)
-// Harga Rp150.000 untuk kode tertentu, sisanya Rp175.000
 const batikProductsData = [
   // Harga Rp150.000
   { code: "BC 0009", harga: 150000 },
@@ -33,7 +22,7 @@ const batikProductsData = [
   { code: "BC 0051", harga: 150000 },
   { code: "BC 0053", harga: 150000 },
 
-  // Harga Rp175.000 (sisanya termasuk custom order)
+  // Harga Rp175.000
   { code: "BC 0003", harga: 175000 },
   { code: "BC 0004", harga: 175000 },
   { code: "BC 0005", harga: 175000 },
@@ -65,7 +54,6 @@ const batikProductsData = [
   { code: "BC 0052", harga: 175000 },
 ];
 
-// Data Custom Order (Pesanan Khusus)
 const customOrderData = {
   active: true,
   code: "CUSTOM",
@@ -77,7 +65,6 @@ const customOrderData = {
   badge: "✨ CUSTOM ORDER ✨",
 };
 
-// Data Lukisan (akan diisi dari JSON)
 let lukisanProductsData = [];
 
 // ============================================
@@ -88,18 +75,11 @@ let itemsPerPageCatalog = 9;
 let catalogCurrentFilter = "all";
 let catalogDisplayProducts = [];
 
-// Base path untuk gambar
 const batikImagePathCatalog = "../assets/images/batik/";
 const lukisanImagePathCatalog = "../assets/images/lukisan/";
 
-// Key untuk localStorage
 const CATALOG_STORAGE_KEY = "karya_anak_emas_catalog_filter";
 
-// ============================================
-// FUNGSI UTILITY
-// ============================================
-
-// Fungsi untuk shuffle array
 function shuffleArrayCatalog(array) {
   const shuffled = [...array];
   for (let i = shuffled.length - 1; i > 0; i--) {
@@ -109,7 +89,6 @@ function shuffleArrayCatalog(array) {
   return shuffled;
 }
 
-// Fungsi Sort Stabil (berdasarkan nama/kode)
 function sortProducts(products, filterType) {
   return [...products].sort((a, b) => {
     if (filterType === "Batik") {
@@ -201,7 +180,6 @@ function getProductsByCatalogFilter() {
   let products = [];
 
   if (catalogCurrentFilter === "all") {
-    // Filter SEMUA → DIACAK + CAMPUR (Custom Order akan ditambahkan di render)
     const batikFormatted = batikProductsData.map((item) => ({
       type: "batik",
       code: item.code,
@@ -214,7 +192,6 @@ function getProductsByCatalogFilter() {
     products = [...batikFormatted, ...lukisanProductsData];
     products = shuffleArrayCatalog(products);
   } else if (catalogCurrentFilter === "Batik") {
-    // Filter BATIK → URUT BERDASARKAN KODE
     products = batikProductsData.map((item) => ({
       type: "batik",
       code: item.code,
@@ -225,7 +202,6 @@ function getProductsByCatalogFilter() {
     }));
     products = sortProducts(products, "Batik");
   } else if (catalogCurrentFilter === "Lukisan") {
-    // Filter LUKISAN → URUT BERDASARKAN NAMA
     products = [...lukisanProductsData];
     products = sortProducts(products, "Lukisan");
   }
@@ -233,31 +209,24 @@ function getProductsByCatalogFilter() {
   return products;
 }
 
-// Fungsi untuk render dengan Custom Order yang SELALU TERLIHAT di setiap halaman
 function renderProductsWithCustomOrder(products, currentPage, itemsPerPage) {
-  // Untuk filter Lukisan, tidak menampilkan Custom Order
   if (catalogCurrentFilter === "Lukisan") {
     const startIndex = (currentPage - 1) * itemsPerPage;
     const endIndex = startIndex + itemsPerPage;
     return products.slice(startIndex, endIndex);
   }
 
-  // Untuk filter Semua dan Batik: Custom Order selalu di awal setiap halaman
   const customProduct = getCustomOrderAsProduct();
 
-  // Hitung berapa produk reguler per halaman (karena 1 slot untuk custom order)
   const regularPerPage = itemsPerPage - 1;
 
-  // Hitung offset untuk produk reguler
   const regularOffset = (currentPage - 1) * regularPerPage;
 
-  // Ambil produk reguler untuk halaman ini
   const regularProducts = products.slice(
     regularOffset,
     regularOffset + regularPerPage,
   );
 
-  // Gabungkan: Custom Order di awal + produk reguler
   return [customProduct, ...regularProducts];
 }
 
@@ -387,19 +356,13 @@ function renderCatalogProductCard(product) {
   `;
 }
 
-// ============================================
-// RENDER & PAGINATION
-// ============================================
-
 function renderCatalogProducts() {
   const container = document.getElementById("catalog-products");
   const emptyState = document.getElementById("emptyState");
   if (!container) return;
 
-  // Ambil semua produk berdasarkan filter (tanpa custom order di dalamnya)
   const allProducts = getProductsByCatalogFilter();
 
-  // Untuk filter Lukisan: pagination normal (tanpa custom order)
   if (catalogCurrentFilter === "Lukisan") {
     const totalItems = allProducts.length;
     const totalPages = Math.ceil(totalItems / itemsPerPageCatalog);
@@ -427,8 +390,6 @@ function renderCatalogProducts() {
     renderCatalogPagination(catalogCurrentPage, totalPages);
     updateCatalogPaginationInfo(startIndex, endIndex, totalItems);
   } else {
-    // Untuk filter Semua dan Batik: Custom Order SELALU TERLIHAT di setiap halaman
-    // Setiap halaman menampilkan 1 Custom Order + 8 produk reguler
     const regularPerPage = itemsPerPageCatalog - 1;
     const totalRegularItems = allProducts.length;
     const totalPages = Math.ceil(totalRegularItems / regularPerPage);

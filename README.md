@@ -1,6 +1,6 @@
 # 🏆 Karya Anak Emas – Yayasan Sayap Ibu Cabang 3 Yogyakarta
 
-![Website Preview](https://via.placeholder.com/1200x630/0B1E3C/D4AF37?text=Karya+Anak+Emas)
+![Website Preview](https://katalogysi.com)
 
 ## 📌 Tentang Project
 
@@ -15,7 +15,7 @@
 
 ---
 
-## ✨ Fitur Unggulan
+\
 
 | Fitur | Deskripsi |
 |-------|------------|
@@ -38,12 +38,12 @@
 
 ## 🛠️ Teknologi yang Digunakan
 
-- **HTML5** – Struktur semantik modern
-- **CSS3** – Custom stylesheet, Flexbox, Grid, Animations
-- **JavaScript (Vanilla)** – Tanpa framework, murni native
-- **Font Awesome 6** – Icons premium
-- **Google Fonts** – Inter & Poppins font keluarga
-- **Lightbox2** – Gallery lightbox library
+- **HTML5** 
+- **CSS3** 
+- **JavaScript (Vanilla)** 
+- **Font Awesome 6** 
+- **Google Fonts** 
+- **Lightbox2** 
 
 ---
 
@@ -76,11 +76,3 @@ karya-anak-emas/
 └── README.md # Dokumentasi
 
 
----
-
-## 🚀 Cara Menjalankan
-
-### 1. Clone atau Download
-```bash
-git clone https://github.com/Septian126-jerry/karya-anak-emas.git
-# atau download ZIP dan extract

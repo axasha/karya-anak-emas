@@ -1,23 +1,10 @@
-/**
- * KARYA ANAK EMAS - MAIN JAVASCRIPT
- * Handles all interactive features, animations, and data loading
- * Version: 1.2.0
- */
-
-// ============================================
-// GLOBAL VARIABLES
-// ============================================
 let productsData = [];
 let galleryData = [];
 let currentGalleryFilter = "all";
 let itemsToShow = 9;
 
-// Flag untuk cek halaman katalog
 const isCatalogPage = window.location.pathname.includes("katalog.html");
 
-// ============================================
-// UTILITY FUNCTIONS
-// ============================================
 function formatRupiah(amount) {
   return new Intl.NumberFormat("id-ID", {
     style: "currency",
@@ -39,9 +26,6 @@ function debounce(func, wait) {
   };
 }
 
-// ============================================
-// DATA LOADING
-// ============================================
 async function loadProducts() {
   if (isCatalogPage) {
     console.log(
@@ -144,9 +128,6 @@ function getFallbackGallery() {
   ];
 }
 
-// ============================================
-// RENDER FUNCTIONS
-// ============================================
 function renderPreviewProducts() {
   const container = document.getElementById("preview-products");
   if (!container) return;
@@ -233,9 +214,6 @@ function renderGallery() {
   }
 }
 
-// ============================================
-// WHATSAPP INTEGRATION (HOMEPAGE)
-// ============================================
 function attachHomepageWaButtons() {
   const waButtons = document.querySelectorAll(".btn-detail-wa");
   waButtons.forEach((btn) => {
@@ -254,9 +232,6 @@ function handleHomepageWaClick(e) {
   window.open(waUrl, "_blank");
 }
 
-// ============================================
-// GALLERY FILTER
-// ============================================
 function initGalleryFilters() {
   const filterBtns = document.querySelectorAll(".gallery-filter-btn");
   if (filterBtns.length === 0) return;
